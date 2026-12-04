@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOXIC PREMIUM | Access Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">T</div><div><b>TOXIC</b><small>PREMIUM PANEL</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active" data-view="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav" data-view="keys">⌁ <span>License Keys</span></button>
+    <button class="nav" data-view="users">♙ <span>Users & Devices</span></button>
+    <button class="nav" data-view="pricing">◇ <span>Price List</span></button>
+    <div class="side-bottom"><div class="online-dot"></div> Demo mode <span class="tag">UI</span></div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">CONTROL CENTER</p><h1 id="pageTitle">Dashboard</h1></div><div class="profile"><div class="avatar">TA</div><div><b>TOXIC Admin</b><small>Demo account</small></div></div></header>
+    <section id="dashboard" class="view">
+      <div class="welcome"><div><span class="pill">✦ PREMIUM ACCESS</span><h2>Welcome back, Admin</h2><p>Manage access licenses from one clean workspace.</p></div><div class="welcome-mark">TOXIC<span>✦</span></div></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-icon blue">⌁</div><span>Total Keys</span><strong id="totalKeys">12</strong><small>Generated in demo</small></div>
+        <div class="stat"><div class="stat-icon green">✓</div><span>Active Keys</span><strong id="activeKeys">8</strong><small>Currently enabled</small></div>
+        <div class="stat"><div class="stat-icon amber">◷</div><span>Expired Keys</span><strong>2</strong><small>Needs renewal</small></div>
+        <div class="stat"><div class="stat-icon red">⊘</div><span>Blocked Users</span><strong id="blockedUsers">1</strong><small>Access restricted</small></div>
+      </div>
+      <div class="section-head"><div><h3>Recent license keys</h3><p>Sample entries — demo only</p></div><button class="primary" id="quickGenerate">＋ Generate key</button></div>
+      <div class="table-wrap"><table><thead><tr><th>LICENSE KEY</th><th>PLAN</th><th>STATUS</th><th>EXPIRES</th><th>ACTION</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+      <div class="note">ⓘ Demo mode: keys are stored in this browser only. Real single-device enforcement requires a secure server API and Android app integration.</div>
+    </section>
+    <section id="keys" class="view hidden">
+      <div class="section-head"><div><h3>License key manager</h3><p>Create a key by selecting a plan. Each key is marked for one device.</p></div></div>
+      <div class="creator-panel">
+        <div class="creator-heading"><div><span class="pill">SINGLE DEVICE ACCESS</span><h3>Create your license key</h3><p>Select a plan and enter your preferred key prefix.</p></div><div class="device-lock">⌁ <b>1 DEVICE</b></div></div>
+        <div class="creator-fields">
+          <label>SELECT PLAN<select id="planSelect"></select></label>
+          <label>CUSTOM KEY PREFIX<input id="keyPrefix" maxlength="12" value="TOXIC" placeholder="e.g. TOXIC"></label>
+          <label>DEVICE LIMIT<input value="1 Device only" disabled></label>
+          <button class="primary" id="createSelected">＋ CREATE MY KEY</button>
+        </div>
+        <p class="creator-hint">Single-device binding is a UI setting in this demo. Secure binding requires your Android app to register and verify a device identity with a backend.</p>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>LICENSE KEY</th><th>PLAN</th><th>PRICE</th><th>STATUS</th><th>EXPIRES</th><th>ACTION</th></tr></thead><tbody id="keyRows"></tbody></table></div>
+    </section>
+    <section id="users" class="view hidden">
+      <div class="section-head"><div><h3>Users & device overview</h3><p>Sample device fields; actual device info requires a connected app/API.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>USER</th><th>EMAIL</th><th>REFERRAL</th><th>DEVICE BRAND</th><th>MODEL / NAME</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="userRows"></tbody></table></div>
+    </section>
+    <section id="pricing" class="view hidden">
+      <div class="section-head"><div><h3>TOXIC price list</h3><p>License plans in INR and sample USD display.</p></div></div>
+      <div class="price-grid" id="priceGrid"></div>
+    </section>
+    <footer>TOXIC PREMIUM <span>•</span> Responsive UI demo <span>•</span> HTTPS-ready when deployed on Vercel</footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
